@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Digital Clock Full Features (No Function)</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:black;
+    color:cyan;
+    font-family:Arial;
+}
+
+.clock{
+    text-align:center;
+    border:3px solid cyan;
+    padding:25px 45px;
+    border-radius:15px;
+}
+
+#time{
+    font-size:55px;
+}
+
+#date{
+    font-size:20px;
+    margin-top:10px;
+}
+
+input, button{
+    margin-top:10px;
+    padding:6px;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock">
+    <div id="time">00:00:00 AM</div>
+    <div id="date">Loading...</div>
+
+    <input type="time" id="alarmTime">
+    <br>
+    <button onclick="alarmSet=true">Set Alarm</button>
+    <button onclick="theme=!theme">Change Theme</button>
+</div>
+
+<audio id="alarmSound">
+    <source src="alarm.mp3">
+</audio>
+
+<script>
+
+let alarmSet = false;
+let theme = false;
+let colon = true;
+
+setInterval(() => {
+
+    let now = new Date();
+
+    let h = now.getHours();
+    let m = now.getMinutes();
+    let s = now.getSeconds();
+    let ampm = "AM";
+
+    if(h >= 12){
+        ampm = "PM";
+        if(h > 12) h -= 12;
+    }
+    if(h == 0) h = 12;
+
+    h = h < 10 ? "0"+h : h;
+    m = m < 10 ? "0"+m : m;
+    s = s < 10 ? "0"+s : s;
+
+    colon = !colon;
+    let sep = colon ? ":" : " ";
+
+    document.getElementById("time").innerHTML =
+        h + sep + m + sep + s + " " + ampm;
+
+    let days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    let months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+    document.getElementById("date").innerHTML =
+        days[now.getDay()] + " | " +
+        now.getDate() + " " +
+        months[now.getMonth()] + " " +
+        now.getFullYear();
+
+    // Alarm check
+    if(alarmSet){
+        let alarm = document.getElementById("alarmTime").value;
+        let current = now.getHours().toString().padStart(2,"0") + ":" +
+                      now.getMinutes().toString().padStart(2,"0");
+
+        if(alarm === current){
+            document.getElementById("alarmSound").play();
+            alarmSet = false;
+        }
+    }
+
+    // Theme change
+    if(theme){
+        document.body.style.background = "white";
+        document.body.style.color = "black";
+    }else{
+        document.body.style.background = "black";
+        document.body.style.color = "cyan";
+    }
+
+},1000);
+
+</script>
+
+</body>
+</html>

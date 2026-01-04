@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Scientific Calculator</title>
+
+<style>
+#display{
+  width:255px;
+  height:50px;
+  font-size:30px;
+  margin-bottom:20px;
+  
+}
+body{
+  margin:0;
+  padding:0;
+  background:black;
+  overflow:hidden;
+}
+
+/* Star container */
+.stars{
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top:0;
+  left:0;
+}
+
+/* Single star */
+.star{
+  position: absolute;
+  width: 5px;
+  height: 4px;
+  background:aqua;
+  animation: moveStar linear infinite;
+  opacity: 0.8;
+}
+
+/* Animation */
+@keyframes moveStar{
+  from{
+    transform: translateY(0);
+  }
+  to{
+    transform: translateY(100vh);
+  }
+}
+
+button{
+  width:60px;
+  height:50px;
+  font-size:16px;
+  margin:3px;
+  cursor:pointer;
+}
+.num{background:lightblue;}
+.op{background:yellow;}
+.equal{background:lightgreen;}
+.clear{background:pink;}
+.delete{background:pink;}
+</style>
+</head>
+
+<body>
+  <div class="stars">
+  <!-- Stars -->
+  <div class="star" style="left:10%; animation-duration:5s;"></div>
+  <div class="star" style="left:20%; animation-duration:7s;"></div>
+  <div class="star" style="left:30%; animation-duration:4s;"></div>
+  <div class="star" style="left:40%; animation-duration:6s;"></div>
+  <div class="star" style="left:50%; animation-duration:8s;"></div>
+  <div class="star" style="left:60%; animation-duration:5s;"></div>
+  <div class="star" style="left:70%; animation-duration:7s;"></div>
+  <div class="star" style="left:80%; animation-duration:4s;"></div>
+  <div class="star" style="left:90%; animation-duration:6s;"></div>
+
+
+<h2 style="color:aqua;font-size:35; 
+ ;">Scientific Calculator</h2>
+
+<input type="text" id="display"><br>
+
+<!-- Scientific -->
+<button class="op" onclick="display.value=Math.sqrt(display.value)">√</button>
+<button class="op" onclick="display.value=display.value*display.value">x²</button>
+<button class="op" onclick="display.value=display.value**3">x³</button>
+<button class="op" onclick="display.value=display.value/100">%</button><br>
+
+<button class="op" onclick="display.value=Math.sin(display.value)">sin</button>
+<button class="op" onclick="display.value=Math.cos(display.value)">cos</button>
+<button class="op" onclick="display.value=Math.tan(display.value)">tan</button>
+<button class="op" onclick="display.value+=Math.PI">π</button><br>
+
+<button class="op" onclick="display.value=Math.log10(display.value)">log</button>
+<button class="op" onclick="display.value=Math.log(display.value)">ln</button>
+<button class="clear" onclick="display.value=''">C</button>
+<button class="delete" onclick="display.value=''">del</button>
+
+<br>
+
+<!-- Numbers -->
+<button class="num" onclick="display.value+='1'">1</button>
+<button class="num" onclick="display.value+='2'">2</button>
+<button class="num" onclick="display.value+='3'">3</button>
+<button class="op" onclick="display.value+='+'">+</button><br>
+
+<button class="num" onclick="display.value+='4'">4</button>
+<button class="num" onclick="display.value+='5'">5</button>
+<button class="num" onclick="display.value+='6'">6</button>
+<button class="op" onclick="display.value+='-'">-</button><br>
+
+<button class="num" onclick="display.value+='7'">7</button>
+<button class="num" onclick="display.value+='8'">8</button>
+<button class="num" onclick="display.value+='9'">9</button>
+<button class="op" onclick="display.value+='*'">*</button><br>
+
+<button class="num" onclick="display.value+='0'">0</button>
+<button class="num" onclick="display.value+='.'">.</button>
+<button class="equal" onclick="display.value=eval(display.value)">=</button>
+<button class="op" onclick="display.value+='/'">/</button>
+</div>
+</body>
+</html>
